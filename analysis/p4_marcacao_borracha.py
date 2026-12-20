@@ -35,12 +35,12 @@ for nome, f90, fref, so in versoes:
 R['marcacao'] = tab
 # ---------- figura da marcação ----------
 fig, ax = plt.subplots(figsize=(6.4, 3.6))
-lab = [d['versao'] for d in tab]; xx = np.arange(len(tab))
-ax.bar(xx-0.18, [d['V0'] for d in tab], 0.36, yerr=[d['sV0'] for d in tab], color='0.75', label='V₀ sem pedaços')
-ax.bar(xx+0.18, [d['V'] for d in tab], 0.36, yerr=[d['sV'] for d in tab], color='C0', label='V com pedaços cruzados')
-ax.axhline(R_folha := json.load(open('resultados/res_p2.json'))['folha']['Vres'], ls=':', c='k', lw=.8, label='limite superior da fuga da folha (2√ε)')
-ax.set_xticks(xx); ax.set_xticklabels(lab); ax.set_ylabel('visibilidade'); ax.set_ylim(0, 1.3); ax.set_yticks([0,0.2,0.4,0.6,0.8,1.0]); ax.legend(fontsize=8, loc='upper center', ncol=3)
-ax.set_title('Marcação do caminho: visibilidade sem e com polarizadores cruzados', fontsize=10)
+lab = ['s4 first' if '90g' in d['versao'] else d['versao'] for d in tab]; xx = np.arange(len(tab))
+ax.bar(xx-0.18, [d['V0'] for d in tab], 0.36, yerr=[d['sV0'] for d in tab], color='0.75', label='V₀ without the pieces')
+ax.bar(xx+0.18, [d['V'] for d in tab], 0.36, yerr=[d['sV'] for d in tab], color='C0', label='V with crossed pieces')
+ax.axhline(R_folha := json.load(open('resultados/res_p2.json'))['folha']['Vres'], ls=':', c='k', lw=.8, label='upper bound from the sheet leakage (2√ε)')
+ax.set_xticks(xx); ax.set_xticklabels(lab); ax.set_ylabel('visibility'); ax.set_ylim(0, 1.3); ax.set_yticks([0,0.2,0.4,0.6,0.8,1.0]); ax.legend(fontsize=8, loc='upper center', ncol=3)
+ax.set_title('Path marking: visibility without and with crossed polarizers', fontsize=10)
 plt.tight_layout(); plt.savefig('figuras/fig_marcacao.png', dpi=140); plt.close()
 json.dump(R, open('resultados/res_p4.json', 'w'), indent=1, default=float)
 print(json.dumps({'marcacao': tab}, indent=1, default=lambda v: round(float(v), 4)))
