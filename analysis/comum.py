@@ -41,12 +41,20 @@ def takeda(I, f0=None):
     """Método de Fourier: separa envelope E(x) (DC) e termo de franjas C(x) (banda à volta de f0)."""
     n = len(I); x = np.arange(n); F = np.fft.fft(I); fr = np.fft.fftfreq(n)
     if f0 is None:
+        # frequência das franjas = centróide de |F|^2 na banda lateral (k/2 a 3k/2).
+        # A banda lateral é a correlação cruzada das duas fendas: com larguras diferentes tem topo plano
+        # (trapézio) e a interpolação parabólica do máximo enviesava o período em +1,3 %; o centróide não.
         A = np.abs(F[:n//2]); k = np.argmax(A[20:300]) + 20
-        y1, y2, y3 = A[k-1:k+2]; f0 = (k + 0.5*(y1-y3)/(y1-2*y2+y3)) / n
+        b = np.arange(int(round(k/2)), int(round(1.5*k)) + 1); P = A[b]**2; f0 = np.sum(b*P)/np.sum(P)/n
     w = 0.5*f0
     E = np.real(np.fft.ifft(F*(np.abs(fr) < w)))
     C = np.fft.ifft(F*((fr > f0-w) & (fr < f0+w))) * np.exp(-2j*np.pi*f0*x)
     return f0, E, C
+
+def periodo_fase(I, f0, centro, meia=60):
+    """Verificação independente do período: declive da fase de C(x) (com a portadora) em ±meia px, pesado pelo envelope."""
+    _, E, C = takeda(I, f0); x = np.arange(len(I)); sel = np.abs(x - centro) <= meia
+    p = np.polyfit(x[sel], np.unwrap(np.angle(C))[sel], 1, w=E[sel]); return 1/(f0 + p[0]/(2*np.pi))
 
 def visibilidade(I, f0=None, meia=60, centro=None):
     """V média ponderada pelo envelope numa janela ±meia px à volta do pico do envelope; devolve V, f0, centro, V(x), fase(x)."""

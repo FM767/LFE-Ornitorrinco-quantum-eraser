@@ -16,8 +16,14 @@ A = np.mean([img(f) for f in fsC], 0); I, sI, y0, B = perfil(A)
 sig = np.hypot(ruido_pixel(I)/np.sqrt(7*3), sI/np.sqrt(3))
 V0, _, c0, Vx, ph, _, E = visibilidade(I, f0m)
 sV0_mc = mc_visibilidade(I, sig, f0=f0m, centro=c0)
+# V e V(x) calculados foto a foto (mesmo f0 e mesmo centro) e só depois a média: a média das imagens
+# misturaria franjas deslocadas pelo tremor da mesa e baixaria V (V da imagem média guardado à parte)
+V_imagem_media = V0
+VF = [visibilidade(perfil(img(f))[0], f0m, centro=c0) for f in fsC]
+V0 = float(np.mean([v[0] for v in VF])); sV0_rep = float(np.std([v[0] for v in VF], ddof=1)/np.sqrt(len(VF)))
+Vx = np.mean([v[3] for v in VF], 0); sVx_rep = np.std([v[3] for v in VF], 0, ddof=1)/np.sqrt(len(VF))
 R['C_fourier'] = dict(periodo_px=1/f0m, s_periodo_px=sf0/f0m**2, d_mm=d*1e3, sd_mm=sd*1e3, sd_estat_mm=sd_est*1e3,
-                      V_fotos=Vs, V0=V0, sV0=float(np.hypot(np.std(Vs, ddof=1), sV0_mc)), centro=c0, y0=y0)
+                      V_fotos=Vs, V0=V0, sV0=float(np.hypot(sV0_rep, sV0_mc)), V_imagem_media=V_imagem_media, centro=c0, y0=y0)
 # ---------- uma fenda de cada vez (C) ----------
 def env1(nome):
     a = img(nome).copy(); a[BARRA] = np.median(a)
@@ -49,6 +55,13 @@ for phi0 in np.linspace(-np.pi, np.pi, 12, endpoint=False):
 p, sp, chi, ngl = best
 rms_res = float(np.sqrt(np.sum((I[win]-duas(x[win], *p))**2)/ngl))   # sp já vem escalado por sqrt(chi2r)
 chi_pix = float(np.sum(((I[win]-duas(x[win], *p))/sig[win])**2)/ngl)  # face ao ruído por pixel
+# incerteza de método do período: dispersão entre três estimadores independentes
+P_fase = float(np.mean([periodo_fase(perfil(img(f))[0], f0m, c0) for f in fsC])); P_ajuste = LAM*F3/(p[5]*PX)
+s_metodo = float(np.std([1/f0m, P_fase, P_ajuste], ddof=1))
+sf0_tot = f0m**2*np.hypot(sf0/f0m**2, s_metodo)
+d2, sd2, _ = d_de_f0(f0m, sf0_tot)
+R['C_fourier'].update(periodo_fase_px=P_fase, periodo_ajuste_px=P_ajuste, s_periodo_metodo_px=s_metodo,
+                      s_periodo_total_px=float(np.hypot(sf0/f0m**2, s_metodo)), sd_mm=sd2*1e3)
 R['C_ajuste_2fendas'] = dict(d_mm=p[5]*1e3, sd_mm=sp[5]*1e3, a1_um=abs(p[2])*1e6, sa1_um=sp[2]*1e6, a2_um=abs(p[3])*1e6, sa2_um=sp[3]*1e6,
                              gamma=p[7], sgamma=sp[7], razao_A=p[1]/p[0], rms_residuo=rms_res, chi2r_ruido_pixel=chi_pix, ngl=ngl, pesos='iguais')
 fig, ax = plt.subplots(2, 1, figsize=(8, 5.4), sharex=True, gridspec_kw={'height_ratios': [3, 1]})
@@ -76,7 +89,7 @@ pts = pts[(E[pts] > 0.25*E.max())]
 rng = np.random.default_rng(1); VV = []
 for _ in range(200):
     In = I + rng.normal(0, 1, len(I))*sig; _, Ee, Cc = takeda(In, f0m); VV.append(2*np.abs(Cc)/np.maximum(Ee, 1e-9))
-sVx = np.std(VV, 0, ddof=1)
+sVx = np.hypot(np.std(VV, 0, ddof=1), sVx_rep)
 rng = np.random.default_rng(2); VPP = []
 for _ in range(200):
     a_ = np.convolve(Id + rng.normal(0, 1, len(Id))*sId, np.ones(19)/19, 'same'); b_ = np.convolve(Ie + rng.normal(0, 1, len(Ie))*sIe, np.ones(19)/19, 'same')

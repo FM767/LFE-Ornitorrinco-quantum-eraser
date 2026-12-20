@@ -1,0 +1,57 @@
+{
+ "periodo": {
+  "parabola_px": 18.72649838365793,
+  "centroide_px": 18.51324557217608,
+  "fase_px": 18.418062668634192,
+  "maximos_px": 18.427573224405805,
+  "ajuste_completo_px": 18.47528281482082
+ },
+ "periodo_simulacao": {
+  "a1=64um_a2=104um": {
+   "verdadeiro_px": 18.47440209267564,
+   "parabola_px": 18.719042815944746,
+   "centroide_px": 18.474420404490488
+  },
+  "a1=80um_a2=80um": {
+   "verdadeiro_px": 18.47440209267564,
+   "parabola_px": 18.487414811264934,
+   "centroide_px": 18.474417392928263
+  }
+ },
+ "coerencia": {
+  "gamma": 1.0095237141140392,
+  "s_gamma_estat": 0.003201687697769395,
+  "gamma_sintetico_verdadeiro_1": 0.9993099062221574,
+  "asas_fundo_contagens": 0.25787276842397355,
+  "s_gamma_fluxo": 0.0022325945023022875,
+  "s_gamma_fuga": 0.00157123295180428,
+  "s_gamma_fundo": 0.004189664960101203,
+  "s_gamma_sist": 0.005000654325030456,
+  "V0": 0.9718713192256013,
+  "V0_com_asas": 0.9683808779094211,
+  "s_V0_sist": 0.0034904413161802594,
+  "V_x_menos100": 0.8549144491518779,
+  "V_x_mais100": 0.7445803018325236,
+  "s_gamma_total": 0.005937789807032049,
+  "s_V0_total": 0.0048460421639758165,
+  "fuga_so_e_pct": 0.527742953459388
+ },
+ "limite_detecao": {
+  "V_fotos_sem_franjas_min": 0.008785766994479752,
+  "V_fotos_sem_franjas_max": 0.03670262793314781,
+  "V_so_ruido_v1": 0.009445324655171014,
+  "s_V_so_ruido_v1": 0.0018323166627417689,
+  "V_v1": 0.01683173233249337,
+  "alfa_min_deg": 88.85400800161142
+ },
+ "fluxo_repetidas_pct": {
+  "s3": 1.126919671976459,
+  "s6_semA": 0.7244409644507713,
+  "s6_comA": 1.0130860951471286
+ },
+ "linearidade": {
+  "razao_t": 3.0,
+  "razao_sinal": 3.143186597029098,
+  "s_razao_com_deriva_3pct": 0.13335411343763662
+ }
+}

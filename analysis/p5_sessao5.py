@@ -50,8 +50,10 @@ def ajusta(B):
     ngl = 2*len(th) - 5; chi = 2*best.cost/ngl
     cov = np.linalg.inv(best.jac.T@best.jac)*max(chi, 1); e = np.sqrt(np.diag(cov))
     A1, A2 = p[0], p[1]; r = min(A1, A2)/max(A1, A2)
-    sr = r*np.hypot(e[0]/A1, e[1]/A2)
-    return dict(eixo1=p[2] % 180, s_eixo1=e[2], eixo2=p[3] % 180, s_eixo2=e[3], angulo_entre=(p[3]-p[2]) % 180, s_angulo=np.hypot(e[2], e[3]),
+    # incertezas de r e do ângulo entre peças com a covariância completa (os parâmetros estão correlacionados)
+    gr = np.array([1/A2, -A1/A2**2]) if A1 < A2 else np.array([-A2/A1**2, 1/A1])
+    sr = float(np.sqrt(gr@cov[:2, :2]@gr)); s_ang = float(np.sqrt(cov[2, 2] + cov[3, 3] - 2*cov[2, 3]))
+    return dict(eixo1=p[2] % 180, s_eixo1=e[2], eixo2=p[3] % 180, s_eixo2=e[3], angulo_entre=(p[3]-p[2]) % 180, s_angulo=s_ang,
                 r=r, sr=sr, beta_deg=np.degrees(np.arctan(np.sqrt(r))), gamma=p[4], sgamma=e[4], chi2r=chi, ngl=ngl), p
 series = {}
 for tag in ('8', '9', '10'):

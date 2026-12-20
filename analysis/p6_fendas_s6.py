@@ -13,6 +13,10 @@ def analisa(duplas, so_d, so_e):
     d = LAM*F3*f0m/PX; sd = d*np.hypot(sf0/f0m, SF3/F3)
     A = np.mean([L(f) for f in duplas], 0); I, sI, y0, _ = perfil(A)
     V0, _, c0, Vx, ph, _, E = visibilidade(I, f0m)
+    V_img_media = V0   # V foto a foto e só depois a média (ver p3)
+    VF = [visibilidade(perfil(L(f))[0], f0m, centro=c0) for f in duplas]
+    V0 = float(np.mean([v[0] for v in VF])); sV0 = float(np.std([v[0] for v in VF], ddof=1)/np.sqrt(len(VF)))
+    Vx = np.mean([v[3] for v in VF], 0); sVx_rep = np.std([v[3] for v in VF], 0, ddof=1)/np.sqrt(len(VF))
     Id, sId, yd, _ = perfil(L(so_d)); Ie, sIe, ye, _ = perfil(L(so_e))
     Vd = visibilidade(Id, f0m)[0]; Ve = visibilidade(Ie, f0m)[0]
     sig = np.hypot(ruido_pixel(I)/np.sqrt(7*len(duplas)), sI/np.sqrt(len(duplas)))
@@ -22,7 +26,7 @@ def analisa(duplas, so_d, so_e):
     rng = np.random.default_rng(1); VV = []
     for _ in range(200):
         _, Ee, Cc = takeda(I + rng.normal(0, 1, len(I))*sig, f0m); VV.append(2*np.abs(Cc)/np.maximum(Ee, 1e-9))
-    sVx = np.std(VV, 0, ddof=1)
+    sVx = np.hypot(np.std(VV, 0, ddof=1), sVx_rep)
     sdn = np.hypot(ruido_pixel(Id)/np.sqrt(7), sId); sen = np.hypot(ruido_pixel(Ie)/np.sqrt(7), sIe); VP = []
     for _ in range(200):
         a_ = np.convolve(Id + rng.normal(0, 1, len(Id))*sdn, k19, 'same'); b_ = np.convolve(Ie + rng.normal(0, 1, len(Ie))*sen, k19, 'same')
@@ -34,7 +38,7 @@ def analisa(duplas, so_d, so_e):
         se = np.hypot(sy_, k*sx_); (k,), (sk,), chi_k, ngl_k = ajuste(lambda v, kk: kk*v, xm, ym, se, [1.0])
     fl = lambda v: float(v[250:1150].sum())
     pk = lambda v: int(np.argmax(np.convolve(v, np.ones(31)/31, 'same')))
-    R = dict(periodo_px=1/f0m, d_mm=d*1e3, sd_mm=sd*1e3, V_fotos=Vs, V0=V0, y0_dupla=y0, y0_d=yd, y0_e=ye,
+    R = dict(periodo_px=1/f0m, d_mm=d*1e3, sd_mm=sd*1e3, V_fotos=Vs, V0=V0, sV0=sV0, V_imagem_media=V_img_media, y0_dupla=y0, y0_d=yd, y0_e=ye,
              pico_env_d_px=pk(Id), pico_env_e_px=pk(Ie), V_so_d=Vd, V_so_e=Ve,
              fluxo_soma_sobre_dupla=(fl(Id)+fl(Ie))/fl(I), gamma=k, s_gamma=sk, chi2r=chi_k, ngl=ngl_k)
     return R, dict(I=I, Id=Id, Ie=Ie, xm=xm, ym=ym, sx=sx_, sy=sy_)
