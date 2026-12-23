@@ -29,9 +29,9 @@ json.dump(dict(a=float(p[0]), g=float(p[1]), c=float(p[2])), open('resultados/ru
 R['ruido'] = dict(a=p[0], sa=sp[0], g=p[1], sg=sp[1], c=p[2], sc=sp[2], chi2r=chi, ngl=ngl)
 fig, ax = plt.subplots(figsize=(6,3.6))
 ax.errorbar(bm, bv, sbv, fmt='o', ms=3, label='temporal variance (3 frames), mean per intensity class')
-t = np.linspace(0, 200, 200); ax.plot(t, A0 + p[1]*t, label=r'$\sigma^2=a+gI$ ($a$ = dark noise)')
+t = np.linspace(0, 200, 200); ax.plot(t, A0 + p[1]*t, label=r'$\sigma^2=\sigma_0^2+gI$ ($\sigma_0^2$ = dark noise)')
 ax.set_xlabel('I (counts)'); ax.set_ylabel(r'$\sigma^2$ (counts$^2$)'); ax.legend(fontsize=8)
-ax.set_title(f'Pixel noise between repeated frames: a = 0.25, g = {p[1]:.2f} ± {sp[1]:.2f}', fontsize=9)
+ax.set_title(rf'Pixel noise between repeated frames: $\sigma_0^2$ = 0.25, $g$ = {p[1]:.2f} ± {sp[1]:.2f}', fontsize=9)
 plt.tight_layout(); plt.savefig('figuras/fig_ruido.png', dpi=140); plt.close()
 # ---------- linearidade: pares de fotos iguais com tempos diferentes ----------
 def fluxo(nome, y0=None, x1=250, x2=1150, h=3):

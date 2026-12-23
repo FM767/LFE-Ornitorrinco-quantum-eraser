@@ -26,12 +26,12 @@ R['malus'] = dict(A=p[0], sA=sp[0], theta0=p[1] % 180, stheta0=sp[1], C=p[2], sC
                   pontos=[dict(theta=int(t), S=float(s), sS=float(e)) for t, s, e in M])
 fig, ax = plt.subplots(2, 1, figsize=(6.4, 5), sharex=True, gridspec_kw={'height_ratios': [3, 1]})
 ax[0].errorbar(M[ok, 0], M[ok, 1], sy, fmt='o', ms=4, label='data')
-ax[0].plot(M[~ok, 0], M[~ok, 1], 'x', c='gray', ms=8, label='120° (excluded: wrong label)')
-t = np.linspace(0, 180, 400); ax[0].plot(t, f(t, *p), label=r'$A\cos^2(\theta-\theta_0)+C$')
+# a foto «120°» fica fora do ajuste e da figura (rótulo errado)
+t = np.linspace(0, 180, 400); ax[0].plot(t, f(t, *p), label=r'$F_0\cos^2(\theta-\theta_0)+C$')
 ax[0].set_ylabel('flux (a.u.)'); ax[0].legend(fontsize=8)
-ax[0].set_title(rf'Malus law, laser + polarizer A: $\theta_0$ = {p[1]%180:.1f} ± {sp[1]:.1f}°, $\chi^2_\nu$ = {chi:.1f}', fontsize=10)
+ax[0].set_title(rf"Malus' law, laser + polarizer $A$: $\theta_0$ = {p[1]%180:.1f} ± {sp[1]:.1f}°, $\chi^2_\nu$ = {chi:.1f}", fontsize=10)
 ax[1].errorbar(M[ok, 0], M[ok, 1]-f(M[ok, 0], *p), sy, fmt='o', ms=4); ax[1].axhline(0, c='k', lw=.5)
-ax[1].set_xlabel(r'$\theta$ (°, scale of polarizer A)'); ax[1].set_ylabel('residuals')
+ax[1].set_xlabel(r'$\theta$ (°, scale of polarizer $A$)'); ax[1].set_ylabel('residuals')
 plt.tight_layout(); plt.savefig('figuras/fig_malus.png', dpi=140); plt.close()
 # ---------- Folha: extinção ----------
 def fluxo_banda(nome, y0, x1=330, x2=780, h=3):

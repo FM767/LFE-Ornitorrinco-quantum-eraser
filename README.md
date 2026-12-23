@@ -47,7 +47,7 @@ The scripts run in order (later ones use the noise model from `p1` and the extin
 | `p5_sessao5.py` | erasure v8–v10 (joint fits of visibility and flux), fringes + anti-fringes | Fig. 3, Table 2, `fig_soma_s5`, appendix tables |
 | `p6_fendas_s6.py` | session 6: one slit at a time, with and without polarizer A | `fig_fendas_s6` |
 | `p7_fig_fotos.py` | crops of the fringe band (fringes, marked path, fringes back, anti-fringes) | Fig. 2 |
-| `p8_verificacoes.py` | independent checks: four period estimators and a simulation with known period, bias and systematics of the coherence test, detection limit of the visibility, flux scatter between repeated frames | App. A and B |
+| `p8_verificacoes.py` | independent checks: four period estimators and a simulation with known period, bias and systematics of the coherence test, detection limit of the visibility, flux scatter between repeated frames, full two-slit fit on a synthetic pattern, r and α in the window of V, variance caused by fringe motion, phase when the analyzer is re-set | App. A and B |
 
 `p10_numeros_relatorio.py` computes the remaining numbers of the report: *d* at each height of the slits, *r*, V_bal and α of each mounting, flux ratios, vertical motion of the fringe band, repeated analyzer angles, focus with different fit windows, background choices in the coherence test, and the full two-slit fit on synthetic patterns.
 
