@@ -46,7 +46,7 @@ ax.text(0.015, 0.95, f'V = (I_max − I_min)/(I_max + I_min) = ({Imax:.0f} − {
         transform=ax.transAxes, fontsize=9, va='top')
 ax.set_ylim(-40, 230); ax.legend(fontsize=9, loc='center right')
 ax.set_xlabel('position x (pixels; 1 px = 4.8 µm)'); ax.set_ylabel('brightness (counts − background)')
-ax.set_title('(a) Fringe profile (session 3, position C; mean of 3 frames)', fontsize=10)
+ax.set_title('(a) Fringe profile (mean of 3 frames)', fontsize=10)
 bx.bar(xr, row, width=0.9, color='0.75', edgecolor='0.4', lw=0.4)
 bx.axhline(hm, ls='--', c='C1', lw=1); bx.annotate('', (cruza(-1), hm), (cruza(1), hm), arrowprops=dict(arrowstyle='<->', color='C1', lw=1.3))
 bx.text(-14.5, hm+4, f'half the peak = {hm:.0f}', color='C1', fontsize=9)

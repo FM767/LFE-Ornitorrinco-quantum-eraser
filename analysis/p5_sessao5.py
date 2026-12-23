@@ -90,14 +90,14 @@ fig, ax = plt.subplots(3, 1, figsize=(7.2, 9), sharex=True, gridspec_kw={'height
 t = np.linspace(-90, 90, 721)
 for tag, (B, fase, p) in series.items():
     r = R['borracha_v'+tag]
-    ax[0].errorbar(B[:, 0], B[:, 1], B[:, 2], fmt='o', ms=4, color=cores[tag], label=f"v{tag}: r = {r['r']:.2f}, β = {r['beta_deg']:.0f}°, γ = {r['gamma']:.2f}")
+    ax[0].errorbar(B[:, 0], B[:, 1], B[:, 2], fmt='o', ms=4, color=cores[tag], label=f"Series {int(tag)-7}: r = {r['r']:.2f}, β = {r['beta_deg']:.0f}°, γ = {r['gamma']:.2f}")
     ax[0].plot(t, modelo(p, t)[1], color=cores[tag], lw=1)
     ax[2].plot(B[:, 0], B[:, 4], 'o', ms=4, color=cores[tag]); ax[2].plot(t, modelo(p, t)[0], color=cores[tag], lw=1)
 B, fase, _ = series['10']
-ax[1].plot(B[:, 0], fase, 'o-', color=cores['10'], ms=4, lw=.6, label='v10')
-ax[0].axhline(R['marcacao_v9_v10']['V'], ls=':', c='gray', label='no analyzer (v9/v10)')
+ax[1].plot(B[:, 0], fase, 'o-', color=cores['10'], ms=4, lw=.6, label='Series 3')
+ax[0].axhline(R['marcacao_v9_v10']['V'], ls=':', c='gray', label='no analyzer (Series 2, 3)')
 ax[0].set_ylabel('visibility V'); ax[0].set_ylim(0, 1.05); ax[0].legend(fontsize=7, loc='lower left')
-ax[0].set_title('Erasure, session 5: three series with different balance', fontsize=10)
+ax[0].set_title('Erasure: three series with different balance', fontsize=10)
 for y in (0, 180, -180): ax[1].axhline(y, c='gray', lw=.4, ls=':')
 ax[1].set_ylabel('fringe phase (°)'); ax[1].set_ylim(-200, 200); ax[1].legend(fontsize=7)
 ax[2].set_ylabel('flux (a.u.)'); ax[2].set_xlabel('analyzer angle (°)')
@@ -108,7 +108,7 @@ ax.plot(x[rr], a[rr], lw=1, label=f"analyzer ≈ 35° (V = {soma['repeticao_par2
 ax.plot(x[rr], b[rr], lw=1, label=f"analyzer ≈ −55° (V = {soma['repeticao_par2']['Vb']:.2f})")
 ax.plot(x[rr], (a+b)[rr], 'k', lw=1.4, label=f"sum (V = {soma['repeticao_par2']['V_soma']:.2f})")
 ax.set_xlabel('x (px)'); ax.set_ylabel('I (counts − background)'); ax.legend(fontsize=8)
-ax.set_title(f"Fringes + anti-fringes (v10): {abs(soma['repeticao_par2']['dfase']):.0f}° out of phase instead of 180°", fontsize=10)
+ax.set_title(f"Fringes + anti-fringes (Series 3 setting): {abs(soma['repeticao_par2']['dfase']):.0f}° out of phase instead of 180°", fontsize=10)
 plt.tight_layout(); plt.savefig('figuras/fig_soma_s5.png', dpi=140); plt.close()
 json.dump(R, open('resultados/res_p5.json', 'w'), indent=1, default=float)
 out = {k: ({kk: vv for kk, vv in v.items() if kk != 'pontos'} if isinstance(v, dict) else v) for k, v in R.items()}

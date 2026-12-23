@@ -49,6 +49,14 @@ The scripts run in order (later ones use the noise model from `p1` and the extin
 | `p7_fig_fotos.py` | crops of the fringe band (fringes, marked path, fringes back, anti-fringes) | Fig. 2 |
 | `p8_verificacoes.py` | independent checks: four period estimators and a simulation with known period, bias and systematics of the coherence test, detection limit of the visibility, flux scatter between repeated frames | App. A and B |
 
+`p10_numeros_relatorio.py` computes the remaining numbers of the report: *d* at each height of the slits, *r*, V_bal and α of each mounting, flux ratios, vertical motion of the fringe band, repeated analyzer angles, focus with different fit windows, background choices in the coherence test, and the full two-slit fit on synthetic patterns.
+
+Names: the files and the code use the lab names; the report and the figures use M1–M8 for the mountings of the pieces and Series 1–3 for the erasure.
+
+| Report | M1 | M2 | M3 | M4 | M5 | M6 | M7 / Series 1 | M8 / Series 2 | M8 / Series 3 | slit 1 | slit 2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Files | first mounting (`90g_3`) | v1 | v4 | v5b | v6 | v7 | v8 | v9 | v10 | right (`soDir`, `so1d`) | left (`soEsq`, `so1e`) |
+
 `p9_fig_como_ler.py` makes `fig_como_ler` (how a frame is read by hand: ten periods, V from the definition, FWHM of the focus).
 
 ## How a frame is analysed

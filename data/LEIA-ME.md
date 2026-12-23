@@ -50,6 +50,8 @@ Organizada a 09/12/2026. As tabelas da secção 3 usam os nomes dos ficheiros; c
 
 ---
 
+**Nomes no relatório:** M1 = `90g_3`, M2 = v1, M3 = v4, M4 = v5b, M5 = v6, M6 = v7, M7 = v8, M8 = v9/v10; Series 1, 2, 3 = v8, v9, v10; slit 1 = direita (`soDir`, `so1d`), slit 2 = esquerda (`soEsq`, `so1e`).
+
 ## 1. Montagem (da esquerda para a direita, no banco)
 
 | # | Componente | Notas |

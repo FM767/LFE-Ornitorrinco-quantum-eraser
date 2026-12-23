@@ -67,18 +67,18 @@ R['C_ajuste_2fendas'] = dict(d_mm=p[5]*1e3, sd_mm=sp[5]*1e3, a1_um=abs(p[2])*1e6
 fig, ax = plt.subplots(2, 1, figsize=(8, 5.4), sharex=True, gridspec_kw={'height_ratios': [3, 1]})
 xx = x[win]; ax[0].plot(xx, I[win], '.', ms=2.5, label='data (mean of 3 frames, 7 rows)')
 xf = np.linspace(xx[0], xx[-1], 5000); ax[0].plot(xf, duas(xf, *p), lw=.8, label='two-slit fit')
-ax[0].plot(xx, Id[win], lw=1, alpha=.7, label='slit d only'); ax[0].plot(xx, Ie[win], lw=1, alpha=.7, label='slit e only (ripple: <1 % leakage from slit d)')
+ax[0].plot(xx, Id[win], lw=1, alpha=.7, label='slit 1 only'); ax[0].plot(xx, Ie[win], lw=1, alpha=.7, label='slit 2 only (ripple: <1 % leakage from slit 1)')
 ax[0].set_ylabel('I (counts)'); ax[0].legend(fontsize=7)
-ax[0].set_title(rf'Double slit (session 3, C): $d$ = {p[5]*1e3:.4f} ± {sp[5]*1e3:.4f} mm, $\gamma$ = {p[7]:.3f} ± {sp[7]:.3f}, rms residual = {rms_res:.1f} counts (equal weights)', fontsize=9)
+ax[0].set_title(rf'Double slit: $d$ = {p[5]*1e3:.4f} ± {sp[5]*1e3:.4f} mm, $\gamma$ = {p[7]:.3f} ± {sp[7]:.3f}, rms residual = {rms_res:.1f} counts (equal weights)', fontsize=9)
 ax[1].plot(xx, (I[win]-duas(xx, *p)), '.', ms=2); ax[1].axhline(0, c='k', lw=.5); ax[1].set_xlabel('x (px)'); ax[1].set_ylabel('residuals')
 plt.tight_layout(); plt.savefig('figuras/fig_fendas_C_ajuste.png', dpi=140); plt.close()
 # versão simples (sem painel de resíduos), para apresentação
 fig, a = plt.subplots(figsize=(8, 4.2))
 a.plot(xx, I[win], '.', ms=3, label='measured data (mean of 3 frames, 7 rows)')
 a.plot(xf, duas(xf, *p), lw=.8, label='two-slit fit')
-a.plot(xx, Id[win], lw=1, alpha=.8, label='slit d only'); a.plot(xx, Ie[win], lw=1, alpha=.8, label='slit e only')
+a.plot(xx, Id[win], lw=1, alpha=.8, label='slit 1 only'); a.plot(xx, Ie[win], lw=1, alpha=.8, label='slit 2 only')
 a.set_xlabel('x (px)'); a.set_ylabel('I (counts)'); a.legend(fontsize=7)
-a.set_title(rf'Double slit (session 3, C): $d$ = {d*1e3:.3f} ± {sd*1e3:.3f} mm, $V_0$ = {V0:.3f}', fontsize=9)
+a.set_title(rf'Double slit: $d$ = {d*1e3:.3f} ± {sd*1e3:.3f} mm, $V_0$ = {V0:.3f}', fontsize=9)
 plt.tight_layout(); plt.savefig('figuras/fig_fendas_C_simples.png', dpi=140); plt.close()
 # ---------- teste de coerência: V medido vs V previsto, ponto a ponto ----------
 sd_ = np.convolve(Id, np.ones(19)/19, 'same'); se_ = np.convolve(Ie, np.ones(19)/19, 'same')
@@ -106,8 +106,8 @@ R['coerencia'] = dict(gamma_declive=k, s_gamma=sk, chi2r=chi_k, ngl=ngl_k, n_pon
 fig, ax = plt.subplots(figsize=(5, 4.4))
 ax.errorbar(xm, ym, sy_, sx_, fmt='o', ms=4, label='one point per fringe')
 t = np.linspace(min(xm)-.05, 1.01, 10); ax.plot(t, t, ':', c='gray', label='γ = 1'); ax.plot(t, k*t, label=rf'V = γ·V$_{{prev}}$, γ = {k:.3f} ± {sk:.3f}')
-ax.set_xlabel(r'predicted V $=2\sqrt{I_dI_e}/(I_d+I_e)$'); ax.set_ylabel('measured V'); ax.legend(fontsize=8)
-ax.set_title(rf'Coherence test (session 3, C), $\chi^2_\nu$ = {chi_k:.1f}', fontsize=10)
+ax.set_xlabel(r'predicted V $=2\sqrt{I_1I_2}/(I_1+I_2)$'); ax.set_ylabel('measured V'); ax.legend(fontsize=8)
+ax.set_title(rf'Coherence test, $\chi^2_\nu$ = {chi_k:.1f}', fontsize=10)
 plt.tight_layout(); plt.savefig('figuras/fig_coerencia.png', dpi=140); plt.close()
 # ---------- referências da sessão 4 ----------
 refs = {}
